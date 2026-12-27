@@ -17,7 +17,7 @@ pipeline {
         )
         choice(
             name: 'ENVIRONMENT',
-            choices: ['dev', 'qa', 'uat', 'prod'],
+            choices: ['qa', 'uat', 'prod'],
             description: 'Select the environment to run tests on'
         )
     }
@@ -39,9 +39,9 @@ pipeline {
             steps {
                 script {
                     if (isUnix()) {
-                        sh "mvn clean test -Dbrowser=${params.BROWSER} -Denvironment=${params.ENVIRONMENT}"
+                        sh "mvn clean test -Dbrowser=${params.BROWSER} -Denv=${params.ENVIRONMENT}"
                     } else {
-                        bat "mvn clean test -Dbrowser=${params.BROWSER} -Denvironment=${params.ENVIRONMENT}"
+                        bat "mvn clean test -Dbrowser=${params.BROWSER} -Denv=${params.ENVIRONMENT}"
                     }
                 }
             }
